@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year, My Love!</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to bottom, #1a1a2e, #16213e); /* Dark navy to deep blue gradient for a moody, Pinterest-inspired vibe */
+            color: #f0f0f0; /* Light gray for text readability on dark background */
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+        }
+        .container {
+            z-index: 10;
+            position: relative;
+            background: rgba(26, 26, 46, 0.8); /* Semi-transparent dark overlay for depth */
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 0 30px rgba(138, 43, 226, 0.5); /* Purple glow shadow for Pinterest flair */
+        }
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px #ff6b9d, 0 0 40px #ff6b9d; /* Vibrant pink glow */
+            animation: glow 2s ease-in-out infinite alternate;
+            color: #ff6b9d; /* Bold pink for contrast */
+        }
+        p {
+            font-size: 1.5em;
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5); /* Subtle white shadow for readability */
+            color: #f0f0f0; /* Light text */
+        }
+        @keyframes glow {
+            from { text-shadow: 0 0 20px #ff6b9d; }
+            to { text-shadow: 0 0 30px #ff6b9d, 0 0 40px #ff6b9d; }
+        }
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        @media (max-width: 768px) {
+            h1 { font-size: 2em; }
+            p { font-size: 1.2em; }
+            .container { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="fireworks"></canvas>
+    <div class="container">
+        <h1>Happy New Year, My Love!</h1>
+        <p id="wish">
+            As the clock strikes midnight and the fireworks light up the sky, I want you to know that this new year brings with it all the love, joy, and adventures we've dreamed of. You're my everything, my spark, my forever. Here's to us—may 2024 be filled with endless laughter, tender moments, and unforgettable memories. I love you more than words can say. Cheers to a bright future together! 💖✨
+        </p>
+    </div>
+
+    <script>
+        // Simple fireworks animation using canvas
+        const canvas = document.getElementById('fireworks');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particles = [];
+
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.velocity = { x: (Math.random() - 0.5) * 10, y: (Math.random() - 0.5) * 10 };
+                this.alpha = 1;
+                this.size = Math.random() * 3 + 1;
+            }
+            update() {
+                this.x += this.velocity.x;
+                this.y += this.velocity.y;
+                this.alpha -= 0.01;
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function createFirework(x, y) {
+            const colors = ['#ff6b9d', '#4ecdc4', '#45b7d1', '#f9ca24', '#f0932b', '#8a2be2']; /* Pinterest-inspired: bold pink, teal, blue, yellow, orange, purple */
+            for (let i = 0; i < 50; i++) {
+                particles.push(new Particle(x, y, colors[Math.floor(Math.random() * colors.length)]));
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((particle, index) => {
+                particle.update();
+                particle.draw();
+                if (particle.alpha <= 0) {
+                    particles.splice(index, 1);
+                }
+            });
+            requestAnimationFrame(animate);
+        }
+
+        // Trigger fireworks on load and click
+        window.addEventListener('load', () => {
+            setInterval(() => {
+                createFirework(Math.random() * canvas.width, Math.random() * canvas.height);
+            }, 1000);
+            animate();
+        });
+
+        canvas.addEventListener('click', (e) => {
+            createFirework(e.clientX, e.clientY);
+        });
+
+        // Resize canvas on window resize
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
